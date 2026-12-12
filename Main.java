@@ -1,19 +1,36 @@
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Hello from Jenkins pipeline!");
+        int[] numbers = {7, 3, 12, 5, 9, 1};
 
-        System.out.println("Countdown:");
-        for (int i = 5; i >= 1; i--) {
-            System.out.println(i);
-        }
+        int sum = 0;
+        int max = numbers[0];
+        int min = numbers[0];
 
-        System.out.println("Even numbers from 1 to 10:");
-        for (int i = 1; i <= 10; i++) {
-            if (i % 2 == 0) {
-                System.out.println(i);
+        for (int n : numbers) {
+            sum += n;
+            if (n > max) {
+                max = n;
+            }
+            if (n < min) {
+                min = n;
             }
         }
 
-        System.out.println("Done!");
+        double average = (double) sum / numbers.length;
+
+        System.out.println("Numbers: " + java.util.Arrays.toString(numbers));
+        System.out.println("Sum: " + sum);
+        System.out.println("Average: " + average);
+        System.out.println("Max: " + max);
+        System.out.println("Min: " + min);
+        System.out.println("Factorial of 5: " + factorial(5));
+    }
+
+    static int factorial(int n) {
+        int result = 1;
+        for (int i = 2; i <= n; i++) {
+            result *= i;
+        }
+        return result;
     }
 }
